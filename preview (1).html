@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catatan Revisi TOR - HUT RI 81 & HUT Bank Jatim 65</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #687381;
+      --paper: #fffdf5;
+      --paper-2: #fff7dd;
+      --line: #d9e4ef;
+      --red: #df3d32;
+      --blue: #2166c2;
+      --green: #1e8f69;
+      --yellow: #ffe680;
+      --pink: #ffd9d9;
+      --shadow: 0 18px 45px rgba(31, 41, 51, .10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(90deg, rgba(33,102,194,.08) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(rgba(33,102,194,.08) 1px, transparent 1px) 0 0 / 28px 28px,
+        #f6f1df;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 28px));
+      margin: 28px auto 48px;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(255,230,128,.42), transparent 24%),
+        radial-gradient(circle at 92% 8%, rgba(255,217,217,.46), transparent 22%),
+        linear-gradient(90deg, rgba(225, 72, 60, .13) 0 2px, transparent 2px 100%) 58px 0 / 100% 100%,
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(33,102,194,.16) 32px 33px),
+        var(--paper);
+      border: 1px solid rgba(31,41,51,.12);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .page:before,
+    .page:after {
+      content: "";
+      position: absolute;
+      border: 3px solid rgba(223,61,50,.45);
+      border-radius: 999px;
+      pointer-events: none;
+      transform: rotate(-7deg);
+    }
+
+    .page:before {
+      width: 160px;
+      height: 44px;
+      right: 52px;
+      top: 36px;
+    }
+
+    .page:after {
+      width: 118px;
+      height: 34px;
+      left: 66px;
+      bottom: 72px;
+      border-color: rgba(30,143,105,.45);
+      transform: rotate(6deg);
+    }
+
+    header {
+      padding: 42px 46px 28px 82px;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transform: rotate(-1deg);
+      box-shadow: 4px 4px 0 rgba(31,41,51,.12);
+    }
+
+    h1 {
+      margin: 22px 0 10px;
+      max-width: 900px;
+      font-family: "Segoe Print", "Comic Sans MS", Inter, sans-serif;
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 850px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    .marker {
+      background: linear-gradient(transparent 52%, var(--yellow) 52%);
+      padding: 0 4px;
+      font-weight: 800;
+    }
+
+    .scribble {
+      font-family: "Segoe Print", "Comic Sans MS", cursive;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .pinboard {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 0 46px 28px 82px;
+    }
+
+    .note {
+      min-height: 132px;
+      padding: 18px 18px 16px;
+      background: #fff;
+      border: 2px solid rgba(31,41,51,.85);
+      border-radius: 12px;
+      box-shadow: 7px 8px 0 rgba(31,41,51,.10);
+      position: relative;
+    }
+
+    .note:nth-child(1) { background: #fff8c8; transform: rotate(-1.3deg); }
+    .note:nth-child(2) { background: #eaf4ff; transform: rotate(1deg); }
+    .note:nth-child(3) { background: #e9fff5; transform: rotate(-.7deg); }
+    .note:nth-child(4) { background: #fff0f0; transform: rotate(1.2deg); }
+
+    .note:before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 54px;
+      height: 18px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(31,41,51,.13);
+      transform: translateX(-50%) rotate(-4deg);
+    }
+
+    .note small {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .note b {
+      display: block;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .note span {
+      display: block;
+      margin-top: 10px;
+      color: #475569;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 0 46px 54px 82px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      margin-top: 28px;
+      padding-top: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-family: "Segoe Print", "Comic Sans MS", Inter, sans-serif;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .section-title:before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+      box-shadow: 16px 0 0 rgba(33,102,194,.65), 32px 0 0 rgba(30,143,105,.65);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(31,41,51,.16);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 26px rgba(31,41,51,.07);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 8px 0;
+      line-height: 1.52;
+    }
+
+    .change-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .change {
+      display: grid;
+      grid-template-columns: 210px 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(31,41,51,.14);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .change .topic {
+      border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      background: var(--ink);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .bubble {
+      border-radius: 14px;
+      padding: 14px 15px;
+      background: #fff;
+      border: 2px solid rgba(31,41,51,.16);
+      position: relative;
+    }
+
+    .bubble h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+    }
+
+    .bubble p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .bubble.new {
+      background: #fff8d7;
+      border-color: rgba(223,61,50,.35);
+    }
+
+    .bubble.new:after {
+      content: "update";
+      position: absolute;
+      right: 12px;
+      top: -12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      transform: rotate(4deg);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      position: relative;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .time {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 rgba(31,41,51,.10);
+    }
+
+    .time-card {
+      background: rgba(255,255,255,.80);
+      border-left: 5px solid var(--blue);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 24px rgba(31,41,51,.06);
+    }
+
+    .time-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .qa {
+      display: grid;
+      gap: 14px;
+    }
+
+    details {
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(31,41,51,.17);
+      border-radius: 16px;
+      padding: 15px 17px;
+      box-shadow: 0 8px 20px rgba(31,41,51,.06);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(31,41,51,.30);
+      line-height: 1.55;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      margin: 4px 5px 4px 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef6ff;
+      color: #1d4f91;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tag.red { background: #fff0ef; color: #b7251b; }
+    .tag.green { background: #eafff4; color: #096846; }
+    .tag.yellow { background: #fff6c7; color: #735800; }
+
+    .checklist {
+      columns: 2;
+      column-gap: 28px;
+    }
+
+    .checklist li {
+      break-inside: avoid;
+      list-style: none;
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .checklist li:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--green);
+      border-radius: 4px;
+      transform: rotate(-4deg);
+    }
+
+    .ripped {
+      margin-top: 28px;
+      padding: 22px;
+      background: #fff;
+      border: 2px dashed rgba(31,41,51,.35);
+      border-radius: 20px;
+    }
+
+    .ripped h3 {
+      margin: 0 0 12px;
+      font-family: "Segoe Print", "Comic Sans MS", Inter, sans-serif;
+      font-size: 26px;
+    }
+
+    .footer-note {
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .page { width: calc(100% - 18px); margin-top: 9px; }
+      header, main, .pinboard { padding-left: 28px; padding-right: 22px; }
+      .pinboard { grid-template-columns: 1fr 1fr; }
+      .grid-2, .change { grid-template-columns: 1fr; }
+      .change .topic { justify-content: flex-start; text-align: left; }
+      .checklist { columns: 1; }
+    }
+
+    @media (max-width: 560px) {
+      header { padding-top: 28px; }
+      .pinboard { grid-template-columns: 1fr; }
+      .time-row { grid-template-columns: 1fr; gap: 8px; }
+      .time { width: max-content; }
+      .section-title { font-size: 25px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+      details { break-inside: avoid; }
+      .change, .card, .note, .time-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header>
+      <div class="eyebrow">Meeting Notes x TOR Revision</div>
+      <h1>Catatan Revisi TOR HUT RI 81 & HUT Bank Jatim 65</h1>
+      <p class="subtitle">
+        Rangkuman ini menyatukan isi KAK/TOR awal dengan hasil rapat terbaru.
+        Fokusnya: <span class="marker">mana yang berubah, mana yang ditambah, dan apa efeknya ke proposal/RAB EO</span>.
+      </p>
+    </header>
+
+    <div class="pinboard">
+      <div class="note">
+        <small>Event Date</small>
+        <b>16-17 Agustus 2026</b>
+        <span>Day 1 Family/Jalan Sehat, Day 2 Upacara, Ekspedisi 65, Tasyakuran.</span>
+      </div>
+      <div class="note">
+        <small>Core Vibe</small>
+        <b>Sederhana, Hangat, Kekeluargaan</b>
+        <span>Tetap sesuai TOR, tapi rapat menegaskan jangan terlalu mewah.</span>
+      </div>
+      <div class="note">
+        <small>Submit</small>
+        <b>Konsep + Revisi Quotation</b>
+        <span>Diminta paling lambat Selasa sore, lebih cepat lebih bagus.</span>
+      </div>
+      <div class="note">
+        <small>Big Update</small>
+        <b>TOR berubah di beberapa item</b>
+        <span>Rute, perizinan, MURI, WLB cyclist, tasyakuran, dan scope upacara.</span>
+      </div>
+    </div>
+
+    <main>
+      <section>
+        <h2 class="section-title">Inti Besar</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Yang masih sesuai TOR</h3>
+            <ul>
+              <li>Konsep acara tetap mengarah ke perayaan internal yang sederhana, hangat, dan kekeluargaan.</li>
+              <li>Rangkaian tetap 2 hari: 16 Agustus untuk keluarga/Jatimers, 17 Agustus untuk upacara, Ekspedisi 65, dan tasyakuran.</li>
+              <li>EO tetap diminta menyusun konsep kreatif, layout, operasional, manajemen risiko, dokumentasi, manpower, dan kebutuhan produksi.</li>
+              <li>Proposal tetap perlu menjelaskan technical plan, bukan cuma daftar harga.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Yang berubah dari rapat</h3>
+            <ul>
+              <li>Upacara 17 Agustus cenderung ditangani internal Bank Jatim, termasuk kebutuhan upacara dan tenda VIP.</li>
+              <li>Ekspedisi 65 bertambah dari 4 komunitas menjadi 5 komunitas karena ada Jatimers Cyclist.</li>
+              <li>Perizinan, MURI, dan beberapa koordinasi resmi disebut menjadi tanggungan/handle Bank Jatim, bukan dimasukkan penuh ke quotation EO.</li>
+              <li>Produksi dekor harus lebih efisien: layak, rapi, tapi tidak berlebihan seperti tahun-tahun sebelumnya.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">TOR vs Rapat</h2>
+        <div class="change-list">
+          <div class="change">
+            <div class="topic">Day 1 Audience</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Peserta disebut sebagai manajemen, karyawan, pasangan, dan anak-anak, tanpa angka final yang tegas.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Estimasi peserta Day 1 sekitar 3.000 sampai 3.800 orang. Angka yang muncul: 3.000, 3.500, hingga 3.800 termasuk karyawan, pasangan, dan anak.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Venue Jatim Seger</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>EO diminta mengurus site inspection, layout, route mapping, dan koordinasi instansi terkait.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Bank Jatim sudah koordinasi dan bersurat untuk penggunaan venue. Hari Minggu disebut sudah diblok penuh. Loading dapat dilakukan Jumat dan Sabtu, tetapi setelah jam 21.00 ada isu pendampingan/pengawasan venue.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Parkir & Dishub</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Manajemen rute, logistik, keamanan, dan pergerakan massa menjadi bagian dari metode kerja EO.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Parkir belum final. Masih perlu dibahas dengan pihak pengelola/Dispora dan kemungkinan Dishub. EO perlu menyiapkan alternatif pengaturan massa dan kantong parkir.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Upacara 17 Agustus</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Day 2 mencakup Upacara RI, Ekspedisi 65, dan Tasyakuran sebagai satu rangkaian.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Untuk upacara, Bank Jatim menyampaikan sudah bisa handle sendiri, termasuk tenda VIP. Tugas EO lebih ditekankan setelah upacara selesai: transisi ke Ekspedisi 65 dan Tasyakuran.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Komunitas Ekspedisi 65</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>EO mengoordinasikan 4 komunitas: runners, riding club/motor, paduan suara, dan tari.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Menjadi 5 komunitas: Jatimers Runners, Jatimers Cyclist, Jatimers Otomotif/Motor, Paduan Suara, dan Tari Jatimers.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Jumlah Peserta WLB</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Runners 65 km, motor 65 km, paduan suara 6 lagu nasional + 5 lagu daerah, dan 65 penari.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Runners: 11 orang, terdiri dari 6 pria dan 5 perempuan. Cyclist: 65 orang. Motor: 65 motor/rider. Paduan suara: 6 lagu nasional + 5 lagu daerah. Tari: 65 penari, opsi Remo/Gandrung.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Rute 65 Km</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>EO diminta membuat drafting rute jalan sehat, lari, dan riding, termasuk route mapping.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Rute Ekspedisi 65 disebut sudah disiapkan oleh masing-masing WLB/Bank Jatim. EO tinggal mengikuti rute yang akan diberikan, lalu fokus ke timing, marshal, dokumentasi, dan support.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">MURI</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>KAK menyebut pemecahan rekor MURI melalui aksi kebudayaan dan olahraga bertajuk Ekspedisi 65.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Bank Jatim sudah berkoordinasi dengan MURI dan biaya MURI menjadi tanggungan Bank Jatim. Jangan dimasukkan sebagai biaya EO, cukup dicatat sebagai koordinasi.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Start, Finish, Confetti</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Gate start/finish masuk sebagai perlengkapan acara, terutama Jalan Sehat dan Ekspedisi 65.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Start butuh gate balon sederhana sebagai simbolis, bendera start, dan 2 confetti untuk setiap start. Gate balon Bank Jatim kemungkinan bisa dipakai bergantian untuk 3 moda. Finish di kantor pusat diminta dibuat lebih meriah, disebut request gate/LED finish.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Water Station</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>EO perlu menyiapkan manajemen rute, logistik, emergency response, dan support olahraga jalan raya.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Tidak ada water station statis di beberapa titik. Support mengikuti peserta menggunakan kendaraan: running sekitar 2 mobil, sepeda 1-2 mobil, motor sekitar 1 mobil.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">UMKM & Konsumsi</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Day 1 ada bazaar UMKM; Day 2 ada area kuliner/tasyakuran.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Untuk Day 2, UMKM sekitar 6-7 tenant, maksimal kurang lebih 10. Tenda/stall boleh yang lebih ekonomis, tidak harus dekor berat, yang penting layak untuk sarapan dan pelayanan peserta.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Tasyakuran Bromo</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Tasyakuran bernuansa intim: pemotongan tumpeng, ramah tamah Direksi-Komisaris, dokumentasi, panggung, audio, dan produksi digital.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Kebutuhan dipertegas: MC, stage dan dekor sederhana, sound system, video opening/bumper, video milestone HUT, video kolase ucapan, photobooth, manpower, dokumentasi foto-video, video streaming Tasyakuran plus Ekspedisi 65, konsep dan hiburan.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Foyer & Photobooth</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Visual ambience dan tata letak area menjadi bagian proposal EO.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Foyer tidak perlu didekor seperti tunnel besar tahun lalu. Photobooth tetap ada, tapi dibuat lebih sederhana dan ekonomis.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Perizinan & Patwal</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>Biaya perizinan Kepolisian, Dishub, Satgas, izin keramaian, keamanan, dan koordinasi rute masuk dalam ruang lingkup penawaran.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Perizinan disebut sudah di-handle Bank Jatim dan tidak perlu masuk quotation. Fatwal/patwal riding club juga disebut menjadi beban Bank Jatim. EO tetap perlu koordinasi teknis lapangan.</p>
+            </div>
+          </div>
+
+          <div class="change">
+            <div class="topic">Pagu & Arahan Budget</div>
+            <div class="bubble">
+              <h4>TOR awal</h4>
+              <p>KAK meminta professional fee lengkap dan penawaran optimal.</p>
+            </div>
+            <div class="bubble new">
+              <h4>Hasil rapat</h4>
+              <p>Pagu belum disebut final. Bank Jatim meminta diajukan dulu, tetapi arahnya jelas: tidak seperti tahun sebelumnya, lebih sensitif terhadap efisiensi, tidak terlalu besar-besaran.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Alur Operasional</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Day 1 - Minggu, 16 Agustus 2026</h3>
+            <div class="timeline">
+              <div class="time-row">
+                <div class="time">Venue</div>
+                <div class="time-card">
+                  <h3>Jatim Seger</h3>
+                  <ul>
+                    <li>Venue disebut sudah diblok penuh oleh Bank Jatim untuk hari Minggu.</li>
+                    <li>Loading dapat dilakukan Jumat dan Sabtu.</li>
+                    <li>Jika loading di atas jam 21.00, perlu antisipasi biaya pengamanan/lembur karena pengelola tidak selalu bisa mendampingi.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="time-row">
+                <div class="time">Peserta</div>
+                <div class="time-card">
+                  <h3>3.000-3.800 orang</h3>
+                  <ul>
+                    <li>Komposisi: karyawan, pasangan, dan anak.</li>
+                    <li>Perlu zoning massa, flow registrasi, area tunggu keluarga, dan jalur emergency.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="time-row">
+                <div class="time">Konten</div>
+                <div class="time-card">
+                  <h3>Jalan sehat + kebersamaan</h3>
+                  <ul>
+                    <li>Jalan sehat keluarga sebagai aktivitas utama.</li>
+                    <li>Hiburan boleh band lokal, pelawak, magician, games, kids zone, doorprize, dan UMKM.</li>
+                    <li>Karena outdoor Surabaya panas, durasi crowd-holding jangan terlalu lama.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Day 2 - Senin, 17 Agustus 2026</h3>
+            <div class="timeline">
+              <div class="time-row">
+                <div class="time">Malam</div>
+                <div class="time-card">
+                  <h3>Start Jatimers Runners</h3>
+                  <ul>
+                    <li>Start 16 Agustus malam, sekitar 20.00-21.00.</li>
+                    <li>Rute 65 km menuju kantor pusat.</li>
+                    <li>Support mobile, dokumentasi, marshal, dan timing harus disiapkan.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="time-row">
+                <div class="time">Subuh</div>
+                <div class="time-card">
+                  <h3>Start Cyclist dan Motor</h3>
+                  <ul>
+                    <li>Cyclist kemungkinan start sekitar 03.00-04.00 atau setelah subuh.</li>
+                    <li>Motor diperkirakan tempuh sekitar 1,5 jam.</li>
+                    <li>Semua harus sinkron agar masuk kantor pusat setelah upacara selesai.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="time-row">
+                <div class="time">Pagi</div>
+                <div class="time-card">
+                  <h3>Transisi pasca-upacara</h3>
+                  <ul>
+                    <li>Paduan suara menyanyikan 6 lagu nasional dan 5 lagu daerah sambil menunggu kedatangan peserta ekspedisi.</li>
+                    <li>65 penari menyambut kedatangan peserta ekspedisi.</li>
+                    <li>Ada simbolis penyerahan dari perwakilan ekspedisi kepada pimpinan Bank Jatim.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="time-row">
+                <div class="time">Lanjut</div>
+                <div class="time-card">
+                  <h3>Tasyakuran</h3>
+                  <ul>
+                    <li>Area kuliner/UMKM di bawah sebagai transisi menunggu kegiatan di ruang Bromo.</li>
+                    <li>Tasyakuran membutuhkan stage, sound, MC, video, photobooth, streaming, dokumentasi, dan dekor sederhana.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Q&A Penting</h2>
+        <div class="qa">
+          <details open>
+            <summary>Pak Yos bertanya: total audience Day 1 berapa, dan apakah venue sudah diblok/diizinkan?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Sondra:</b> peserta sekitar 3.500-3.800 orang, termasuk karyawan, pasangan, dan anak. Venue Jatim Seger sudah dikoordinasikan dan disurati oleh Bank Jatim, serta sudah diblok full untuk hari Minggu. Loading bisa Jumat dan Sabtu, tetapi perlu antisipasi jika loading di atas jam 21.00.
+            </div>
+          </details>
+
+          <details open>
+            <summary>Pak Yos bertanya: di KAK riding hanya motor, apakah sepeda menjadi tambahan? Berapa peserta dan siapa yang menentukan rute?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Sondra:</b> benar ada penambahan cyclist. Ekspedisi 65 menjadi 5 poin: runners, cyclist, otomotif/motor, paduan suara, dan tari. Runners 11 orang, cyclist 65 orang, motor 65 rider/motor, paduan suara 6 lagu nasional + 5 lagu daerah, tari 65 penari. Rute sudah disiapkan oleh masing-masing WLB/Bank Jatim, EO mengikuti dan mengatur teknisnya.
+            </div>
+          </details>
+
+          <details>
+            <summary>Pak Yos bertanya: biaya MURI masuk quotation atau tidak?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Sondra:</b> tidak masuk quotation EO. Biaya dan koordinasi MURI menjadi tanggungan Bank Jatim.
+            </div>
+          </details>
+
+          <details>
+            <summary>Mbak Ester bertanya: UMKM untuk Tasyakuran ada berapa dan harus pakai sarnafil/stall seperti apa?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Sondra:</b> kurang lebih seperti tahun lalu, sekitar 6-7 UMKM dan maksimal kurang lebih 10. Tidak harus dekor mahal; boleh memakai opsi yang lebih murah selama tetap layak untuk konsumsi/sarapan dan pelayanan peserta.
+            </div>
+          </details>
+
+          <details>
+            <summary>Pak Andreas bertanya: kebutuhan di Ruang Bromo/Tasyakuran apa saja?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Sondra:</b> selain MC, dibutuhkan stage dan dekorasi, sound system, video opening plus bumper, video milestone HUT, photobooth, video kolase ucapan dari nasabah/stakeholder/pejabat, video streaming, dokumentasi setiap bagian Ekspedisi 65, dan manpower.
+            </div>
+          </details>
+
+          <details>
+            <summary>Pak Andreas bertanya: apakah foyer perlu dekor seperti tahun sebelumnya?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Sondra:</b> tidak perlu seperti tunnel/dekor besar tahun lalu. Jika menambah biaya, dibuat sederhana saja. Photobooth tetap ada, tetapi tidak perlu mewah.
+            </div>
+          </details>
+
+          <details>
+            <summary>Pak Andreas bertanya: pagu anggaran apakah sudah ada?</summary>
+            <div class="answer">
+              <b>Dijawab Pak Amik/Corsec:</b> diajukan dulu. Arah budget tidak seperti tahun-tahun sebelumnya karena perlu sensitif terhadap kondisi dan persepsi publik. Event ini lebih sebagai pesta pegawai/internal, jadi fokus ke kebersamaan, efisiensi, dan kelayakan.
+            </div>
+          </details>
+
+          <details>
+            <summary>Pak Yos bertanya di akhir: submit quotation saja atau sekaligus proposal/konsep?</summary>
+            <div class="answer">
+              <b>Dijawab Corporate Secretary:</b> kalau bisa sekaligus konsep dan revisi quotation. Kelengkapan lain bisa menyusul saat proses pengadaan. Deadline diharapkan sebelum Selasa, atau paling lambat Selasa sore.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Masuk Proposal/RAB</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Item yang perlu tetap dihitung EO</h3>
+            <ul class="checklist">
+              <li>Konsep kreatif Day 1 dan Day 2.</li>
+              <li>Layout Jatim Seger dan kantor pusat.</li>
+              <li>Manajemen crowd flow, zoning, dan signage.</li>
+              <li>Loading crew, loader, helper, field manpower.</li>
+              <li>Stage, sound, LED/visual bila diperlukan.</li>
+              <li>Games, kids zone, family activities.</li>
+              <li>UMKM/stall sederhana dan area makan.</li>
+              <li>Mobile support untuk Ekspedisi 65.</li>
+              <li>Marshal dan timing control.</li>
+              <li>Dokumentasi foto-video tiap moda ekspedisi.</li>
+              <li>Video streaming Tasyakuran + Ekspedisi 65.</li>
+              <li>Opening video, bumper, milestone video, dan kolase ucapan.</li>
+              <li>Photobooth sederhana.</li>
+              <li>HT/comm device dan show management.</li>
+              <li>Plan simbolis penyerahan Ekspedisi 65.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Item yang perlu dicatat / jangan asal masuk biaya</h3>
+            <ul class="checklist">
+              <li>Upacara dan tenda VIP: di-handle Bank Jatim.</li>
+              <li>MURI: biaya dan koordinasi utama tanggungan Bank Jatim.</li>
+              <li>Perizinan umum: disebut tidak perlu masuk quotation.</li>
+              <li>Fatwal/patwal riding: disebut menjadi beban Bank Jatim.</li>
+              <li>Rute Ekspedisi 65: disiapkan WLB/Bank Jatim, EO mengikuti.</li>
+              <li>Gate balon start: konfirmasi apakah memakai aset Bank Jatim.</li>
+              <li>Venue Jatim Seger: sudah disurati Bank Jatim, konfirmasi biaya venue jika ada.</li>
+              <li>Parkir: belum final, perlu catatan asumsi dan opsi layout.</li>
+              <li>Support loading di atas jam 21.00: perlu allowance pengamanan/lembur.</li>
+              <li>Foyer dekor: jangan dibuat berat, cukup simple ambience.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Catatan Konsep</h2>
+        <div class="ripped">
+          <h3>Direction yang paling aman buat revisi</h3>
+          <p>
+            Bawa konsep ke arah <span class="marker">"selebrasi internal yang hangat, rapi, dan efisien"</span>.
+            Jangan terlalu festival besar, tapi tetap ada momen monumental di Ekspedisi 65.
+            Di proposal, tonjolkan kemampuan EO dalam sinkronisasi 5 komunitas, safety, dokumentasi bergerak, dan transisi pasca-upacara.
+          </p>
+          <p>
+            Untuk simbolis penyerahan, jangan hanya menawarkan obor. Bisa dibuat opsi: baton estafet 65, medali/insignia Ekspedisi 65, plakat kompas perjalanan, atau kapsul pesan Jatimers. Pilih yang visualnya kuat, mudah difoto, dan tetap khidmat.
+          </p>
+          <div>
+            <span class="tag red">jangan over-decor</span>
+            <span class="tag green">utamakan crowd control</span>
+            <span class="tag">highlight Ekspedisi 65</span>
+            <span class="tag yellow">submit cepat</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Catatan ini dirapikan dari KAK/TOR awal dan hasil rapat. Beberapa istilah transkrip terdengar tidak sempurna karena hasil audio otomatis, jadi bagian yang perlu dikonfirmasi ulang sudah ditandai sebagai catatan/asumsi.
+      </p>
+    </main>
+  </article>
+</body>
+</html>
